@@ -82,7 +82,7 @@ i+i{animation-delay:.25s}i+i+i{animation-delay:.5s}
       g.moveTo(75,277)
       g.bezierCurveTo(23,253,53,169,127,166)
       g.bezierCurveTo(141,111,180,87,232,102)
-      g.bezierCurveTo(282,peak-50,421,peak-35,444,117)
+      g.bezierCurveTo(182,peak-50,421,peak-35,444,117)
       g.bezierCurveTo(564,84,613,266,481,267)
       g.bezierCurveTo(452,306,392,315,354,295)
       g.bezierCurveTo(281,342,201,294,186,283)
@@ -144,12 +144,12 @@ i+i{animation-delay:.25s}i+i+i{animation-delay:.5s}
       // Straight airflow stays within the height of the fuselage.
       for(let i=0;i<3;i++){
         const phase=(t*.37+i/3+.11)%1
-        const left=x+size*.65-1.74*phase,len=size*.44,.37,.51][i]
-        const lineY=cy+size*-.036,.039,.005][i]
+        const left=x+size*(.65-1.74*phase),len=size*[.44,.37,.51][i]
+        const lineY=cy+size*[-.036,.039,.005][i]
         const grad=near.createLinearGradient(left,0,left+len,0)
-        grad.addColorStop(0,'#79acd900');grad.addColorStop(.38,'76a9d6')
-        grad.addColorStop(.68,'#afd6ef');grad.addColorStop(1,'94c8ed00')
-        near.globalAlpha=.57*Math.min(q=1,phase*4,(1-phase)*4)
+        grad.addColorStop(0,'#79acd900');grad.addColorStop(.38,'#76a9d6')
+        grad.addColorStop(.68,'#afd6ef');grad.addColorStop(1,'#94c8ed00')
+        near.globalAlpha=.57*Math.min(1,phase*4,(1-phase)*4)
         near.strokeStyle=grad;near.lineWidth=Math.max(1.5,size*.0068)
         near.beginPath()
         near.moveTo(left,lineY)
@@ -163,7 +163,7 @@ i+i{animation-delay:.25s}i+i+i{animation-delay:.5s}
         const cx=c.p*w, cw=size*.60, top=base-size*.062
         // Approximate the cloud's rounded crown against the fuselage.
         const dx=Math.max(0,Math.abs(cx-x)-size*.33)
-        if(!c.done&&!c.hit&&dx<cw*.41&&y+size*.08>top+cw*.2**(dx/(cw*.41))**2){
+        if(!c.done&&!c.hit&&dx<cw*.41&&y+size*.08>top+cw*.2*(dx/(cw*.41))**2){
           c.hit=true;shake=.62;scene.dataset.turbulence="true"
         }
         if(!c.done&&cx<x-size*.33-cw*.41){
