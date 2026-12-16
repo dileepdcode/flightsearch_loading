@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flight search integration demo</title>
+<style>
+body{margin:0;font:16px system-ui;color:#092f60;background:#edf7ff}
+main{height:100vh;height:100dvh;display:grid;place-items:center}
+flight-loader{width:100%}
+button{background:#092f60;color:white;border:none;border-radius:24px;padding:12px 18px;font:600 14px system-ui;cursor:pointer}
+#finish{position:fixed;bottom:1%;left:50%;transform:translateX(-50%);white-space:nowrap}
+article{padding:24px;background:white;border-radius:20px;width:min(75%,380px)}
+</style>
+<main></main>
+<button id="finish">Simulate results arriving</button>
+<script src="flight-loader.js"></script>
+<script>
+const main=document.querySelector('main')
+const finish=document.querySelector('#finish')
+function mockSearch(){
+  return new Promise(resolve=>{
+    finish.hidden=false
+    finish.onclick=()=>resolve(['09:15 · 1 stop','14:30 · 1 stop'])
+  })
+}
+async function search(){
+  const loader=document.createElement('flight-loader')
+  loader.setAttribute('keyboard','')
+  main.replaceChildren(loader)
+  try{
+    const flights=await mockSearch()
+    const card=document.createElement('article')
+    card.innerHTML='<small>SAMPLE RESULTS</small><h2>Bengaluru → Melbourne</h2>'
+    for(const flight of flights){
+      const row=document.createElement('p')
+      row.textContent=flight
+      card.append(row)
+    }
+    const replay=document.createElement('button')
+    replay.textContent='Search again'
+    replay.onclick=search
+    card.append(replay)
+    main.replaceChildren(card)
+    replay.focus()
+  }catch{
+    main.textContent='Search failed. Please try again.'
+  }finally{
+    loader.remove()
+    finish.hidden=true
+  }
+}
+search()
+</script>
+</html>
